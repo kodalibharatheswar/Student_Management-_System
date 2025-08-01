@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .register-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .register-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .form-control {
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn-register:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="register-container">
+            <div class="register-header">
+                <h2>Register</h2>
+                <p class="text-muted">Create your account</p>
+            </div>
+            
+            <!-- Error message -->
+            <div th:if="${error}" class="alert alert-danger" role="alert">
+                <span th:text="${error}"></span>
+            </div>
+            
+            <!-- Success message -->
+            <div th:if="${success}" class="alert alert-success" role="alert">
+                <span th:text="${success}"></span>
+            </div>
+            
+            <!-- Registration form -->
+           <!--  <form th:action="@{/register}" method="post" th:object="${student}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username *</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="username" 
+                           th:field="*{username}"
+                           placeholder="Enter username"
+                           required>
+                </div> -->
+                
+             <form th:action="@{/register}" method="post" th:object="${student}">    
+                <div class="mb-3">
+    <label for="username" class="form-label">Username *</label>
+    <input type="text" class="form-control" id="username"
+           th:field="*{username}" placeholder="Enter username">
+    <div th:if="${#fields.hasErrors('username')}" class="text-danger small" 
+         th:errors="*{username}"></div>
+</div>
+                
+              <!--   <div class="mb-3">
+                    <label for="password" class="form-label">Password *</label>
+                    <input type="password" 
+                           class="form-control" 
+                           id="password" 
+                           th:field="*{password}"
+                           placeholder="Enter password"
+                           required>
+                </div> -->
+                <div class="mb-3">
+    <label for="password" class="form-label">Password *</label>
+    <input type="password" class="form-control" id="password"
+           th:field="*{password}" placeholder="Enter password">
+    <div th:if="${#fields.hasErrors('password')}" class="text-danger small" 
+         th:errors="*{password}"></div>
+</div>
+                
+                <!-- Add other fields based on your Employee entity -->
+              <!--   <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" 
+                           class="form-control" 
+                           id="email" 
+                           th:field="*{email}"
+                           placeholder="Enter email">
+                </div> -->
+                <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email"
+           th:field="*{email}" placeholder="Enter email">
+    <div th:if="${#fields.hasErrors('email')}" class="text-danger small" 
+         th:errors="*{email}"></div>
+</div>
+                
+               <!--  <div class="mb-3">
+                    <label for="name" class="form-label">First Name</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="firstName" 
+                           th:field="*{firstName}"
+                           placeholder="Enter first name">
+                </div> -->
+                <div class="mb-3">
+    <label for="name" class="form-label">First Name</label>
+    <input type="text" class="form-control" id="firstName"
+           th:field="*{firstName}" placeholder="Enter first name">
+    <div th:if="${#fields.hasErrors('firstName')}" class="text-danger small" 
+         th:errors="*{firstName}"></div>
+</div>
+                
+<!--                  <div class="mb-3">
+                    <label for="name" class="form-label">Last Name</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="lastName" 
+                           th:field="*{lastName}"
+                           placeholder="Enter first name">
+                </div> -->
+                <div class="mb-3">
+    <label for="name" class="form-label">Last Name</label>
+    <input type="text" class="form-control" id="lastName"
+           th:field="*{lastName}" placeholder="Enter last name">
+    <div th:if="${#fields.hasErrors('lastName')}" class="text-danger small" 
+         th:errors="*{lastName}"></div>
+</div>
+                
+                <!-- Add more fields as per your Employee entity -->
+                
+                <button type="submit" class="btn btn-success btn-register">
+                    Register
+                </button>
+            </form>
+            
+            <hr class="my-4">
+            
+            <div class="text-center">
+                <p class="mb-0">
+                    Already have an account? 
+                    <a href="/login" class="text-decoration-none">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
